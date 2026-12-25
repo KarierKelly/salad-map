@@ -124,6 +124,13 @@
                 height: auto;
             }
         }
+        .footer {
+            margin-top: 40px;
+            padding: 20px 0;
+            border-top: 1px solid #ddd;
+            color: #888;
+            font-size: 12px;
+        }
     </style>
 </head>
 <body>
@@ -174,6 +181,14 @@
     {% else %}
         <p class="empty">No salad shops found in this area.</p>
     {% endif %}
+
+    <footer class="footer">
+        <p>
+            This is a personal record of salad shops in Singapore.
+            All reviews and ratings are personal opinions, not professional advice.
+            This site provides no paid placement or commercial service.
+        </p>
+    </footer>
 
     <!-- Leaflet JS -->
     <script
