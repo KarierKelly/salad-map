@@ -1,0 +1,32 @@
+[
+  {
+    "name": "smol cafe & salad bar",
+    "area": "Paya Lebar",
+    "address": "2 Paya Lebar Road, #01-05 PLQ Parkside, Parkplace Residences, Singapore 409053",
+    "lat": 1.3160,
+    "lng": 103.8927,
+    "review_en": "A good choice for half price salad on Yindii APP",
+    "photo": "paya_lebar_salad_a_01.jpg",
+    "rating": 3
+  },
+  {
+    "name": "The Salad Fork by The Soup Spoon",
+    "area": "Paya Lebar",
+    "address": "60 Paya Lebar Road, #01-11, Paya Lebar Square, Singapore 409051",
+    "lat": 1.3189,
+    "lng": 103.8930,
+    "review_en": "Delicious salad with multiple choices of ingredients and sauces",
+    "photo": "paya_lebar_salad_b_01.jpg",
+    "rating": 4
+  },
+  {
+    "name": "Supergreen (Paya Lebar Square)",
+    "area": "Paya Lebar",
+    "address": "60 Paya Lebar Road, #01-51, Paya Lebar Square, Singapore 409051",
+    "lat": 1.3186,
+    "lng": 103.8927,
+    "review_en": "The best affordable and tasty salad in my living area",
+    "photo": "paya_lebar_salad_c_01.jpg",
+    "rating": 5
+  }
+]

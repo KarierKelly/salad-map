@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Singapore Salad Shops</title>
+
+    <!-- Leaflet CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+            line-height: 1.6;
+            color: #222;
+        }
+
+        h1 {
+            margin-bottom: 8px;
+        }
+
+        .intro {
+            color: #666;
+            margin-bottom: 24px;
+        }
+
+        .area-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 0 0 20px;
+        }
+
+        .area-nav a {
+            padding: 6px 14px;
+            border: 1px solid #ccc;
+            border-radius: 999px;
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .area-nav a.active {
+            background: #222;
+            color: #fff;
+            border-color: #222;
+        }
+
+        #map {
+            height: 420px;
+            width: 100%;
+            margin: 0 0 28px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            background: #f2f2f2;
+        }
+
+        .salad {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            border-bottom: 1px solid #ddd;
+            padding: 18px 0;
+        }
+
+        .salad-photo {
+            width: 220px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+            background: #f2f2f2;
+        }
+
+        .salad-info {
+            flex: 1;
+        }
+
+        .name {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .area {
+            color: #666;
+            font-size: 14px;
+            margin-top: 2px;
+        }
+
+        .address {
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .rating {
+            color: #e0a800;
+            font-size: 18px;
+            letter-spacing: 1px;
+            margin-top: 6px;
+        }
+
+        .review {
+            margin-top: 6px;
+        }
+
+        .empty {
+            color: #666;
+            padding: 24px 0;
+        }
+
+        @media (max-width: 600px) {
+            .salad {
+                flex-direction: column;
+            }
+
+            .salad-photo {
+                width: 100%;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Singapore Salad Shops</h1>
+    <p class="intro">A personal record of salad shops I have visited.</p>
+
+    <nav class="area-nav">
+        <a
+            href="{{ url_for('index') }}"
+            class="{% if current_area is none %}active{% endif %}"
+        >All</a>
+
+        {% for area in areas %}
+            <a
+                href="{{ url_for('area_view', area_name=area) }}"
+                class="{% if current_area == area %}active{% endif %}"
+            >{{ area }}</a>
+        {% endfor %}
+    </nav>
+
+    <div id="map"></div>
+
+    {% if salads %}
+        {% for salad in salads %}
+            <div class="salad">
+                <img
+                    class="salad-photo"
+                    src="{{ url_for('static', filename='photos/' + salad.photo) }}"
+                    alt="{{ salad.name }}"
+                    loading="lazy"
+                >
+
+                <div class="salad-info">
+                    <div class="name">{{ salad.name }}</div>
+                    <div class="area">{{ salad.area }}</div>
+                    <div class="address">{{ salad.address }}</div>
+
+                    <div class="rating">
+                        {% for i in range(5) %}
+                            {% if i < salad.rating %}★{% else %}☆{% endif %}
+                        {% endfor %}
+                    </div>
+
+                    <div class="review">{{ salad.review_en }}</div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="empty">No salad shops found in this area.</p>
+    {% endif %}
+
+    <!-- Leaflet JS -->
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    ></script>
+
+    <script>
+        const salads = {{ salads | tojson }};
+
+        const map = L.map('map').setView([1.3521, 103.8198], 12);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        function renderStars(rating) {
+            let stars = '';
+            for (let i = 0; i < 5; i++) {
+                stars += i < rating ? '★' : '☆';
+            }
+            return stars;
+        }
+
+        salads.forEach(function (salad) {
+            const marker = L.marker([salad.lat, salad.lng]).addTo(map);
+
+            const popupHtml = `
+                <div style="width: 220px;">
+                    <img
+                        src="/static/photos/${encodeURIComponent(salad.photo)}"
+                        alt="${salad.name}"
+                        style="width: 100%; height: 120px; object-fit: cover; border-radius: 6px;"
+                    >
+                    <div style="font-weight: bold; margin-top: 6px;">${salad.name}</div>
+                    <div style="font-size: 12px; color: #666;">${salad.area}</div>
+                    <div style="font-size: 12px;">${salad.address}</div>
+                    <div style="color: #e0a800; font-size: 16px;">${renderStars(salad.rating)}</div>
+                    <div style="font-size: 12px; margin-top: 4px;">${salad.review_en}</div>
+                </div>
+            `;
+
+            marker.bindPopup(popupHtml);
+        });
+
+        if (salads.length > 0) {
+            const bounds = L.latLngBounds(
+                salads.map(function (salad) {
+                    return [salad.lat, salad.lng];
+                })
+            );
+
+            map.fitBounds(bounds, {
+                padding: [30, 30],
+                maxZoom: 15
+            });
+        }
+    </script>
+</body>
+</html>
