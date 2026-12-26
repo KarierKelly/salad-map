@@ -28,5 +28,15 @@
     "review_en": "The best affordable and tasty salad in my living area",
     "photo": "paya_lebar_salad_c_01.jpg",
     "rating": 5
+  },
+  {
+    "name": "HEYBO Katong",
+    "area": "Paya Lebar",
+    "address": "228 Tanjong Katong Rd, #01-01, Singapore 437016",
+    "lat": 1.3072,
+    "lng": 103.8954,
+    "review_en": "Quite good with different sauces but a little bit suspicious",
+    "photo": "paya_lebar_salad_d_01.jpg",
+    "rating": 4
   }
 ]
